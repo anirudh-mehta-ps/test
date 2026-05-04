@@ -1,0 +1,11 @@
+{
+  "deployment": {
+    "name": "customers_api",
+    "type": "advancedio",
+    "stack": "node18",
+    "memory": 256
+  },
+  "execution": {
+    "main": "index.js"
+  }
+}

@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Customers — Directory</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,600;9..144,800&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      :root {
+        --ink: #1a1614;
+        --paper: #f4efe6;
+        --paper-2: #ece5d6;
+        --rule: #1a161422;
+        --accent: #b8412c;
+        --muted: #6b5d52;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        background: var(--paper);
+        color: var(--ink);
+        font-family: 'Fraunces', Georgia, serif;
+        font-feature-settings: 'ss01', 'ss02';
+        min-height: 100vh;
+
+        /* Subtle paper grain */
+        background-image:
+          radial-gradient(at 20% 10%, #00000008 0, transparent 50%),
+          radial-gradient(at 80% 90%, #b8412c0a 0, transparent 50%);
+      }
+
+      .frame {
+        max-width: 1180px;
+        margin: 0 auto;
+        padding: 64px 48px 96px;
+      }
+
+      /* ── Masthead ───────────────────────────────────────── */
+      header.masthead {
+        border-bottom: 2px solid var(--ink);
+        padding-bottom: 28px;
+        margin-bottom: 56px;
+        display: grid;
+        grid-template-columns: auto 1fr auto;
+        align-items: end;
+        gap: 32px;
+      }
+
+      .issue {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 11px;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+
+      h1.title {
+        font-family: 'Fraunces', serif;
+        font-weight: 300;
+        font-size: clamp(56px, 9vw, 120px);
+        letter-spacing: -0.04em;
+        line-height: 0.9;
+        margin: 0;
+        font-style: italic;
+        font-variation-settings: 'opsz' 144;
+      }
+
+      h1.title em {
+        font-style: normal;
+        font-weight: 800;
+        color: var(--accent);
+      }
+
+      .meta {
+        text-align: right;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 11px;
+        letter-spacing: 0.12em;
+        color: var(--muted);
+        line-height: 1.7;
+      }
+
+      .meta .count {
+        font-family: 'Fraunces', serif;
+        font-weight: 600;
+        font-size: 28px;
+        color: var(--ink);
+        font-style: italic;
+        display: block;
+        margin-bottom: 4px;
+      }
+
+      /* ── States ─────────────────────────────────────────── */
+      .state {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 13px;
+        color: var(--muted);
+        padding: 80px 0;
+        text-align: center;
+        letter-spacing: 0.08em;
+      }
+
+      .state.error {
+        color: var(--accent);
+      }
+
+      .dot {
+        display: inline-block;
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--accent);
+        margin-right: 10px;
+        animation: pulse 1.4s ease-in-out infinite;
+        vertical-align: middle;
+      }
+
+      @keyframes pulse {
+        0%, 100% { opacity: 0.3; transform: scale(0.85); }
+        50% { opacity: 1; transform: scale(1.2); }
+      }
+
+      /* ── Customer cards ─────────────────────────────────── */
+      .roster {
+        display: grid;
+        grid-template-columns: 1fr;
+      }
+
+      .entry {
+        display: grid;
+        grid-template-columns: 80px 1fr auto;
+        gap: 32px;
+        padding: 32px 0;
+        border-top: 1px solid var(--rule);
+        align-items: baseline;
+        opacity: 0;
+        animation: rise 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+      }
+
+      .entry:last-child {
+        border-bottom: 1px solid var(--rule);
+      }
+
+      @keyframes rise {
+        from {
+          opacity: 0;
+          transform: translateY(12px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .num {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 12px;
+        color: var(--muted);
+        letter-spacing: 0.08em;
+        padding-top: 6px;
+      }
+
+      .body .name {
+        font-family: 'Fraunces', serif;
+        font-size: 36px;
+        font-weight: 400;
+        letter-spacing: -0.02em;
+        line-height: 1.05;
+        margin: 0 0 12px 0;
+        font-variation-settings: 'opsz' 96;
+      }
+
+      .body .name::first-letter {
+        font-weight: 800;
+      }
+
+      .body .details {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 12px;
+        color: var(--muted);
+        letter-spacing: 0.04em;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 24px;
+      }
+
+      .body .details span::before {
+        content: '— ';
+        color: var(--accent);
+        margin-right: 4px;
+      }
+
+      .city {
+        text-align: right;
+      }
+
+      .city .label {
+        display: block;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 10px;
+        text-transform: uppercase;
+        letter-spacing: 0.18em;
+        color: var(--muted);
+        margin-bottom: 6px;
+      }
+
+      .city .value {
+        font-family: 'Fraunces', serif;
+        font-size: 22px;
+        font-style: italic;
+        font-weight: 400;
+        color: var(--ink);
+      }
+
+      .signup {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 10px;
+        text-transform: uppercase;
+        letter-spacing: 0.18em;
+        color: var(--muted);
+        margin-top: 6px;
+      }
+
+      /* ── Footer ─────────────────────────────────────────── */
+      footer {
+        margin-top: 80px;
+        padding-top: 24px;
+        border-top: 1px solid var(--rule);
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 10px;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: var(--muted);
+        display: flex;
+        justify-content: space-between;
+      }
+
+      /* ── Mobile ─────────────────────────────────────────── */
+      @media (max-width: 720px) {
+        .frame { padding: 32px 24px 64px; }
+        header.masthead {
+          grid-template-columns: 1fr;
+          gap: 16px;
+        }
+        .meta { text-align: left; }
+        .entry {
+          grid-template-columns: 40px 1fr;
+          gap: 16px;
+          padding: 24px 0;
+        }
+        .body .name { font-size: 28px; }
+        .city {
+          grid-column: 1 / -1;
+          text-align: left;
+          padding-left: 56px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="frame">
+      <header class="masthead">
+        <div class="issue">Vol. 01 — Issue No. 001</div>
+        <h1 class="title">The <em>Customers</em></h1>
+        <div class="meta">
+          <span class="count" id="count">—</span>
+          Records on File<br />
+          Catalyst · Data Store
+        </div>
+      </header>
+
+      <main id="root">
+        <div class="state" id="state">
+          <span class="dot"></span>Loading roster from Data Store…
+        </div>
+      </main>
+
+      <footer>
+        <span>Customers Directory</span>
+        <span id="ts">—</span>
+      </footer>
+    </div>
+
+    <script>
+      // The Advanced I/O function lives at /server/<function_name>/ on the same
+      // domain when served via Catalyst. Slate proxies /server requests to the
+      // functions runtime automatically.
+      const API = '/server/customers_api/';
+
+      const fmtDate = (iso) => {
+        if (!iso) return '';
+        const d = new Date(iso);
+        if (Number.isNaN(d.getTime())) return iso;
+        return d.toLocaleDateString('en-US', {
+          year: 'numeric',
+          month: 'long',
+          day: 'numeric',
+        });
+      };
+
+      const escape = (s) =>
+        String(s ?? '').replace(/[&<>"']/g, (c) => ({
+          '&': '&amp;',
+          '<': '&lt;',
+          '>': '&gt;',
+          '"': '&quot;',
+          "'": '&#39;',
+        }[c]));
+
+      async function load() {
+        const root = document.getElementById('root');
+        const state = document.getElementById('state');
+
+        try {
+          const res = await fetch(API, { headers: { Accept: 'application/json' } });
+          if (!res.ok) {
+            throw new Error('HTTP ' + res.status + ' — ' + res.statusText);
+          }
+          const data = await res.json();
+          render(data.customers || []);
+          document.getElementById('count').textContent = String(
+            data.count ?? (data.customers || []).length
+          ).padStart(2, '0');
+        } catch (err) {
+          state.classList.add('error');
+          state.innerHTML =
+            'Could not reach customers_api — ' + escape(err.message);
+        }
+      }
+
+      function render(rows) {
+        const root = document.getElementById('root');
+
+        if (!rows.length) {
+          root.innerHTML =
+            '<div class="state">No customers on file. The roster is empty.</div>';
+          return;
+        }
+
+        const html = [
+          '<section class="roster">',
+          ...rows.map((c, i) => {
+            const num = String(i + 1).padStart(2, '0');
+            return `
+              <article class="entry" style="animation-delay:${i * 80}ms">
+                <div class="num">№ ${num}</div>
+                <div class="body">
+                  <h2 class="name">${escape(c.name)}</h2>
+                  <div class="details">
+                    <span>${escape(c.email)}</span>
+                    ${c.phone ? `<span>${escape(c.phone)}</span>` : ''}
+                  </div>
+                </div>
+                <div class="city">
+                  <span class="label">From</span>
+                  <span class="value">${escape(c.city || '—')}</span>
+                  <div class="signup">Joined ${escape(fmtDate(c.signup_date))}</div>
+                </div>
+              </article>`;
+          }),
+          '</section>',
+        ].join('');
+
+        root.innerHTML = html;
+        document.getElementById('ts').textContent =
+          'Pulled ' + new Date().toISOString().slice(0, 19) + 'Z';
+      }
+
+      load();
+    </script>
+  </body>
+</html>

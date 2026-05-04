@@ -1,0 +1,70 @@
+[debug] [2026-05-04T06:04:47.846Z] : 
+[debug] [2026-05-04T06:04:47.846Z] : ----------------------------------------------------------------------
+[debug] [2026-05-04T06:04:47.847Z] : Command:      /Users/anirudh-ts546/.nvm/versions/node/v25.6.0/bin/node /Users/anirudh-ts546/.nvm/versions/node/v25.6.0/bin/catalyst init
+[debug] [2026-05-04T06:04:47.847Z] : CLI Version:  1.25.2
+[debug] [2026-05-04T06:04:47.847Z] : Platform:     darwin
+[debug] [2026-05-04T06:04:47.847Z] : Node Version: v25.6.0
+[debug] [2026-05-04T06:04:47.847Z] : Time:         Mon May 04 2026 11:34:47 GMT+0530 (India Standard Time)
+[debug] [2026-05-04T06:04:47.847Z] : ----------------------------------------------------------------------
+[debug] [2026-05-04T06:04:47.847Z] : 
+[debug] [2026-05-04T06:04:48.097Z] : > authorizing via signed-in user option
+[debug] [2026-05-04T06:04:48.097Z] : > command requires scopes: ["ZohoCatalyst.projects.ALL","ZohoCatalyst.projects.ALL","ZohoCatalyst.project.import.CREATE"]
+[info] [2026-05-04T06:04:48.105Z] : 
+      ___  
+      \  \     ____           _             _                 _   
+   ___ \  \   / ___|   __ _  | |_    __ _  | |  _   _   ___  | |_ 
+  /  / /  /  | |      / _` | | __|  / _` | | | | | | | / __| | __|
+ /  / /__/   | |___  | (_| | | |_  | (_| | | | | |_| | \__ \ | |_ 
+ \  \         \____|  \__,_|  \__|  \__,_| |_|  \__, | |___/  \__|
+  \__\                                          |___/       
+
+You're about to initialize a Catalyst project in this directory:
+
+  /Users/anirudh-ts546/Downloads/catalyst-customers-app
+
+Before we get started, keep in mind:
+
+  * You are initializing in an existing Catalyst project directory
+
+[debug] [2026-05-04T06:04:48.112Z] : >>>> HTTP REQUEST : GET https://api.catalyst.zoho.in/baas/v1/orgs 
+
+[debug] [2026-05-04T06:04:48.515Z] : <<<< HTTP RESPONSE : 200
+Response Headers: {"server":"ZGS","date":"Mon, 04 May 2026 06:04:48 GMT","content-type":"application/vnd.catalyst.v2+json","transfer-encoding":"chunked","connection":"close","x-content-type-options":"nosniff","cache-control":"private,no-cache,no-store,max-age=0,must-revalidate","pragma":"no-cache","expires":"Thu, 01 Jan 1970 00:00:00 GMT","x-frame-options":"DENY","strict-transport-security":"max-age=64072000; includeSubDomains; preload"}
+
+[info] [2026-05-04T06:04:48.521Z] : ℹ Setting up a new default project for this folder
+
+[debug] [2026-05-04T06:04:48.521Z] : >>>> HTTP REQUEST : GET https://api.catalyst.zoho.in/baas/v1/project 
+
+[debug] [2026-05-04T06:04:48.694Z] : <<<< HTTP RESPONSE : 200
+Response Headers: {"server":"ZGS","date":"Mon, 04 May 2026 06:04:48 GMT","content-type":"application/vnd.catalyst.v2+json","transfer-encoding":"chunked","connection":"close","x-content-type-options":"nosniff","cache-control":"private,no-cache,no-store,max-age=0,must-revalidate","pragma":"no-cache","expires":"Thu, 01 Jan 1970 00:00:00 GMT","x-frame-options":"DENY","strict-transport-security":"max-age=64072000; includeSubDomains; preload"}
+
+[debug] [2026-05-04T06:04:52.787Z] : >>>> HTTP REQUEST : GET https://api.catalyst.zoho.in/baas/v1/project/28657000000125001/environment 
+
+[debug] [2026-05-04T06:04:52.926Z] : <<<< HTTP RESPONSE : 200
+Response Headers: {"server":"ZGS","date":"Mon, 04 May 2026 06:04:52 GMT","content-type":"application/vnd.catalyst.v2+json","transfer-encoding":"chunked","connection":"close","x-content-type-options":"nosniff","cache-control":"private,no-cache,no-store,max-age=0,must-revalidate","pragma":"no-cache","expires":"Thu, 01 Jan 1970 00:00:00 GMT","x-frame-options":"DENY","strict-transport-security":"max-age=64072000; includeSubDomains; preload"}
+
+[info] [2026-05-04T06:04:52.931Z] : ℹ .catalystrc file has be successfully created with project details.
+[info] [2026-05-04T06:04:52.931Z] : 
+[info] [2026-05-04T06:05:13.268Z] : 
+===> Functions Setup
+[info] [2026-05-04T06:05:13.284Z] : ℹ A directory functions will be created with a catalyst function pre-configured.
+
+[debug] [2026-05-04T06:05:13.285Z] : >>>> HTTP REQUEST : GET https://api.catalyst.zoho.in/baas/get-details 
+Query params: {"feature_name":"integration_services"}
+
+[debug] [2026-05-04T06:05:13.434Z] : <<<< HTTP RESPONSE : 200
+Response Headers: {"server":"ZGS","date":"Mon, 04 May 2026 06:05:13 GMT","content-type":"application/vnd.catalyst.v2+json","transfer-encoding":"chunked","connection":"close","x-content-type-options":"nosniff","cache-control":"private,no-cache,no-store,max-age=0,must-revalidate","pragma":"no-cache","expires":"Thu, 01 Jan 1970 00:00:00 GMT","x-frame-options":"DENY","strict-transport-security":"max-age=64072000; includeSubDomains; preload"}
+
+[warn] [2026-05-04T06:05:18.459Z] : ⚠ skipping function setup
+[info] [2026-05-04T06:05:18.459Z] : 
+===> Slate Setup
+[debug] [2026-05-04T06:05:18.463Z] : >>>> HTTP REQUEST : GET https://api.catalyst.zoho.in/slate/v1/frameworks 
+
+[debug] [2026-05-04T06:05:18.587Z] : <<<< HTTP RESPONSE : 200
+Response Headers: {"server":"ZGS","date":"Mon, 04 May 2026 06:05:18 GMT","content-type":"application/vnd.catalyst.v2+json","transfer-encoding":"chunked","connection":"close","x-content-type-options":"nosniff","cache-control":"private,no-cache,no-store,max-age=0,must-revalidate","pragma":"no-cache","expires":"Thu, 01 Jan 1970 00:00:00 GMT","x-frame-options":"SAMEORIGIN","strict-transport-security":"max-age=64072000; includeSubDomains; preload"}
+
+[debug] [2026-05-04T06:05:45.046Z] : >>>> HTTP REQUEST : GET https://codeload.github.com/catalystbyzoho/slate/zip/main 
+
+[debug] [2026-05-04T06:05:45.693Z] : <<<< HTTP RESPONSE : 200
+Response Headers: {"access-control-allow-origin":"https://render.githubusercontent.com","content-disposition":"attachment; filename=slate-main.zip","content-type":"application/zip","cross-origin-resource-policy":"cross-origin","etag":"\"64895693e00c7cc1077ea9a683f96bba51c0791989b53ea430cef443fef7b379\"","strict-transport-security":"max-age=31536000","vary":"Authorization,Accept-Encoding","x-content-type-options":"nosniff","x-frame-options":"deny","x-xss-protection":"1; mode=block","date":"Mon, 04 May 2026 06:05:45 GMT","transfer-encoding":"chunked","x-github-request-id":"E6B9:35E790:2920B:257D38:69F83739","connection":"close"}
+
